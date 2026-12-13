@@ -1,0 +1,4 @@
+// DO — shared build configuration.
+// Change these two values to your own identifiers before running on a device.
+DO_BUNDLE_PREFIX = com.example
+DO_APP_GROUP = group.com.example.do
