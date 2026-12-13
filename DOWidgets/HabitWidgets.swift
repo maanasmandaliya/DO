@@ -14,7 +14,8 @@ struct HabitWidget: Widget {
         }
         .configurationDisplayName("Habit")
         .description("One habit's streak over a week, month or year. Edit the widget to pick a category, the habit and the time range.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge,
+                            .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }
 
@@ -83,7 +84,9 @@ struct HabitWidgetView: View {
     private var today: Date { Calendar.current.startOfDay(for: entry.date) }
 
     var body: some View {
-        if let habit = entry.habit {
+        if [.accessoryCircular, .accessoryRectangular, .accessoryInline].contains(family) {
+            HabitAccessoryView(entry: entry)
+        } else if let habit = entry.habit {
             let stats = DayGrid.stats(of: habit, range: entry.range, today: today)
             switch entry.range {
             case .week: week(habit, stats)

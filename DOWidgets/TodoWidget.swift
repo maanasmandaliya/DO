@@ -72,7 +72,8 @@ struct TodoWidget: Widget {
         }
         .configurationDisplayName("To Do")
         .description("Your open tasks, all or one category. Tap a circle to complete one.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge,
+                            .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }
 
@@ -84,6 +85,7 @@ struct TodoWidgetView: View {
         switch family {
         case .systemSmall: small
         case .systemMedium: medium
+        case .accessoryCircular, .accessoryRectangular, .accessoryInline: TodoAccessoryView(list: list)
         default: large
         }
     }
