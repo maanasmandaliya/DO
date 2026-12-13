@@ -123,7 +123,7 @@ struct LAProgressBar: View {
                 ZStack(alignment: .leading) {
                     Capsule().fill(Color.white.opacity(0.2))
                     Capsule()
-                        .fill(LinearGradient(colors: [tint.opacity(0.75), tint], startPoint: .leading, endPoint: .trailing))
+                        .fill(tint)
                         .frame(width: max(4, proxy.size.width * progress))
                 }
             }

@@ -189,7 +189,7 @@ struct TodoWidgetView: View {
         VStack(spacing: 6) {
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 28))
-                .foregroundStyle(WidgetStyle.mint)
+                .foregroundStyle(WidgetStyle.accent)
             Text("All done").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -240,9 +240,9 @@ private struct ListBadge: View {
     var body: some View {
         Image(systemName: symbol)
             .font(.system(size: 13, weight: .bold))
-            .foregroundStyle(.white)
+            .foregroundStyle(color == nil ? WidgetStyle.onAccent : .white)
             .frame(width: 28, height: 28)
-            .background(Circle().fill(color.map(AnyShapeStyle.init) ?? AnyShapeStyle(WidgetStyle.gradient)))
+            .background(Circle().fill(color ?? WidgetStyle.accent))
             .widgetAccentable()
     }
 }
@@ -250,9 +250,10 @@ private struct ListBadge: View {
 // MARK: - Style
 
 enum WidgetStyle {
-    static let accent = Color(widgetHex: 0x4D5BFF)
-    static let mint = Color(widgetHex: 0x2EC5C9)
-    static let gradient = LinearGradient(colors: [accent, mint], startPoint: .topLeading, endPoint: .bottomTrailing)
+    /// Black in Light Mode, white in Dark Mode, matching the app's black-and-white theme.
+    static var accent: Color { Color(uiColor: .label) }
+    /// Content drawn on an `accent` fill.
+    static var onAccent: Color { Color(uiColor: .systemBackground) }
     static var background: Color { Color(uiColor: .systemBackground) }
     static var nextMidnight: Date { Calendar.current.startOfDay(for: .now).addingTimeInterval(86_400) }
 }

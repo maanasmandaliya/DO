@@ -20,7 +20,7 @@ struct HomeHeader: View {
                         .foregroundStyle(.secondary)
                     Text("DO")
                         .font(.system(size: 56, weight: .black, design: .rounded))
-                        .foregroundStyle(DO.accentGradient)
+                        .foregroundStyle(DO.accent)
                     Text(summary)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -68,7 +68,7 @@ struct LiveActivityControl: View {
         HStack(spacing: 12) {
             Image(systemName: icon)
                 .font(.title3)
-                .foregroundStyle(manager.isRunning ? DO.mint : .secondary)
+                .foregroundStyle(manager.isRunning ? DO.accent : .secondary)
                 .symbolEffect(.pulse, isActive: manager.isRunning)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 1) {
@@ -102,8 +102,7 @@ struct LiveActivityControl: View {
             }
         }
         .padding(12)
-        .glassEffect(.regular.tint(manager.isRunning ? DO.mint.opacity(0.12) : .clear),
-                     in: .rect(cornerRadius: 18))
+        .glassEffect(.regular, in: .rect(cornerRadius: 18))
         .animation(.snappy, value: manager.status)
     }
 

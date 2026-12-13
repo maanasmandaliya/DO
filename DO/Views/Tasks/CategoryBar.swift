@@ -16,7 +16,8 @@ struct CategoryBar: View {
     var body: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 8) {
-                chip(title: "All", symbol: "tray.full", color: DO.accent, isOn: selection.isEmpty) {
+                chip(title: "All", symbol: "tray.full", color: DO.accent, onColor: DO.onAccent,
+                     isOn: selection.isEmpty) {
                     selection = ""
                 }
                 ForEach(categories) { category in
@@ -50,10 +51,10 @@ struct CategoryBar: View {
                     } label: {
                         Image(systemName: "arrow.up.arrow.down")
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(groupByCategory ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
+                            .foregroundStyle(groupByCategory ? AnyShapeStyle(DO.onAccent) : AnyShapeStyle(.secondary))
                             .frame(width: 36, height: 36)
                             .background {
-                                if groupByCategory { Circle().fill(DO.accentGradient) }
+                                if groupByCategory { Circle().fill(DO.accent) }
                             }
                             .glassEffect(.regular.interactive(), in: .circle)
                     }
@@ -67,15 +68,16 @@ struct CategoryBar: View {
         .sensoryFeedback(.selection, trigger: selection)
     }
 
-    private func chip(title: String, symbol: String, color: Color, isOn: Bool,
+    /// `onColor` is the text color on the selected chip's fill.
+    private func chip(title: String, symbol: String, color: Color, onColor: Color = .white, isOn: Bool,
                       action: @escaping () -> Void) -> some View {
         Button {
             withAnimation(.snappy(duration: 0.3)) { action() }
         } label: {
             Label(title, systemImage: symbol)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
-                .labelStyle(ChipLabelStyle(iconColor: isOn ? .white : color))
+                .foregroundStyle(isOn ? AnyShapeStyle(onColor) : AnyShapeStyle(.primary))
+                .labelStyle(ChipLabelStyle(iconColor: isOn ? onColor : color))
                 .lineLimit(1)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)

@@ -286,7 +286,7 @@ private struct StatsFooter: View {
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
                         Capsule().fill(Color.primary.opacity(0.08))
-                        Capsule().fill(WidgetStyle.gradient)
+                        Capsule().fill(WidgetStyle.accent)
                             .frame(width: max(6, geo.size.width * stats.progress))
                     }
                 }
@@ -368,7 +368,7 @@ private struct NoHabitsView: View {
         VStack(spacing: 6) {
             Image(systemName: "square.grid.3x3.fill")
                 .font(.system(size: 26))
-                .foregroundStyle(WidgetStyle.gradient)
+                .foregroundStyle(WidgetStyle.accent)
             Text(categoryName.map { "No habits in \($0)" } ?? "No habits yet")
                 .font(.subheadline.weight(.semibold))
                 .multilineTextAlignment(.center)

@@ -66,7 +66,7 @@ struct QuickAddView: View {
             if let lastAdded {
                 Label("Added “\(lastAdded)”", systemImage: "checkmark.circle.fill")
                     .font(.footnote.weight(.medium))
-                    .foregroundStyle(DO.mint)
+                    .foregroundStyle(.secondary)
                     .transition(.move(edge: .top).combined(with: .opacity))
                     .id(lastAdded)
             }
@@ -150,7 +150,7 @@ struct QuickAddView: View {
                 .font(.subheadline.weight(.medium))
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .foregroundStyle(selected ? Color.white : Color.primary)
+                .foregroundStyle(selected ? DO.onAccent : Color.primary)
         }
         .buttonStyle(.plain)
         .glassEffect(selected ? .regular.tint(DO.accent).interactive() : .regular.interactive(), in: .capsule)
@@ -165,7 +165,7 @@ struct QuickAddView: View {
                 .font(.subheadline.weight(.medium))
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .foregroundStyle(selected ? Color.white : Color.primary)
+                .foregroundStyle(selected ? (id == nil ? DO.onAccent : Color.white) : Color.primary)
         }
         .buttonStyle(.plain)
         .glassEffect(selected ? .regular.tint(color).interactive() : .regular.interactive(), in: .capsule)

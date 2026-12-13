@@ -33,7 +33,7 @@ struct NewTaskRow: View {
                 Button(action: add) {
                     Image(systemName: "arrow.up")
                         .font(.system(size: 13, weight: .bold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(DO.onAccent)
                         .frame(width: 28, height: 28)
                         .background(DO.accent, in: .circle)
                 }

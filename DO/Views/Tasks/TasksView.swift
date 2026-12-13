@@ -314,7 +314,7 @@ struct TasksView: View {
             } label: {
                 Label("Edit", systemImage: "pencil")
             }
-            .tint(.indigo)
+            .tint(.gray)
         }
         .contextMenu {
             Button(task.isCompleted ? "Mark as Not Done" : "Mark as Done", systemImage: "checkmark.circle") {
@@ -345,7 +345,7 @@ private struct EmptyTasksView: View {
         VStack(spacing: 14) {
             Image(systemName: "checkmark.circle")
                 .font(.system(size: 52, weight: .light))
-                .foregroundStyle(DO.accentGradient)
+                .foregroundStyle(DO.accent)
                 .symbolEffect(.breathe, options: .repeating)
             Text("A clear mind")
                 .font(DO.display(22, weight: .semibold))
@@ -377,11 +377,11 @@ private struct TaskFilterBar: View {
                         Text(filter.title)
                         Text("\(counts[filter] ?? 0)")
                             .monospacedDigit()
-                            .foregroundStyle(isOn ? AnyShapeStyle(.white.opacity(0.8)) : AnyShapeStyle(.tertiary))
+                            .foregroundStyle(isOn ? AnyShapeStyle(DO.onAccent.opacity(0.7)) : AnyShapeStyle(.tertiary))
                             .contentTransition(.numericText())
                     }
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
+                    .foregroundStyle(isOn ? AnyShapeStyle(DO.onAccent) : AnyShapeStyle(.secondary))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                     .frame(maxWidth: .infinity)
@@ -389,7 +389,7 @@ private struct TaskFilterBar: View {
                     .background {
                         if isOn {
                             Capsule()
-                                .fill(DO.accentGradient)
+                                .fill(DO.accent)
                                 .matchedGeometryEffect(id: "pill", in: pill)
                         }
                     }

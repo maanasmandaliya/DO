@@ -100,7 +100,7 @@ struct StudioView: View {
                                 .font(.subheadline.weight(.semibold))
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 9)
-                                .foregroundStyle(page == item ? Color.white : Color.primary)
+                                .foregroundStyle(page == item ? DO.onAccent : Color.primary)
                         }
                         .buttonStyle(.plain)
                         .glassEffect(page == item ? .regular.tint(DO.accent).interactive() : .regular.interactive(),
@@ -133,6 +133,7 @@ struct StudioView: View {
                 LiveActivityControl(manager: LiveActivityManager.shared)
                 Toggle("Start automatically when DO opens", isOn: Bindable(LiveActivityManager.shared).autoStart)
                     .font(.subheadline)
+                    .tint(DO.switchTint)
             }
             StudioPanel(
                 title: "How it behaves",
@@ -235,6 +236,7 @@ struct StudioView: View {
             if model.appearance.categoryFilter == nil || !categories.contains(where: { $0.id.uuidString == model.appearance.categoryFilter }) {
                 Toggle("Show category colors", isOn: $model.appearance.showCategoryColors)
                     .font(.subheadline)
+                    .tint(DO.switchTint)
                     .disabled(categories.isEmpty)
             }
             Stepper(value: $model.appearance.visibleTaskCount, in: 1...LiveActivityAppearance.maxVisibleTasks) {
@@ -248,10 +250,14 @@ struct StudioView: View {
             }
             StudioSegmented(title: "Density", options: LiveActivityAppearance.Density.allCases,
                             selection: $model.appearance.density) { $0.label }
-            Toggle("Show date", isOn: $model.appearance.showDate).font(.subheadline)
-            Toggle("Show progress", isOn: $model.appearance.showProgress).font(.subheadline)
-            Toggle("Show completed tasks", isOn: $model.appearance.showCompleted).font(.subheadline)
-            Toggle("Show in Dynamic Island", isOn: $model.appearance.showInDynamicIsland).font(.subheadline)
+            Group {
+                Toggle("Show date", isOn: $model.appearance.showDate)
+                Toggle("Show progress", isOn: $model.appearance.showProgress)
+                Toggle("Show completed tasks", isOn: $model.appearance.showCompleted)
+                Toggle("Show in Dynamic Island", isOn: $model.appearance.showInDynamicIsland)
+            }
+            .font(.subheadline)
+            .tint(DO.switchTint)
             if !model.appearance.showInDynamicIsland {
                 Text("The island stays a plain pill. iOS doesn't let apps remove it completely, so a long press still shows your tasks.")
                     .font(.caption)
@@ -312,8 +318,7 @@ struct LockScreenMock: View {
         }
         .frame(maxWidth: .infinity)
         .background {
-            LinearGradient(colors: [Color(hex: 0x1B2346), Color(hex: 0x3A2252), Color(hex: 0x0E3A44)],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
+            Color(hex: 0x1C1C1E)
         }
         .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 30, style: .continuous).strokeBorder(.white.opacity(0.15)))
@@ -361,7 +366,7 @@ struct IslandMock: View {
         .padding(16)
         .frame(maxWidth: .infinity)
         .background {
-            LinearGradient(colors: [Color(hex: 0xEDEFFF), Color(hex: 0xDCE6F8)], startPoint: .top, endPoint: .bottom)
+            Color(uiColor: .secondarySystemBackground)
         }
         .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
     }

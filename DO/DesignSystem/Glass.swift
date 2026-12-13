@@ -8,12 +8,16 @@ enum DO {
         static let chip: CGFloat = 14
     }
 
-    static let accent = Color(hex: 0x4D5BFF)
-    static let mint = Color(hex: 0x2EC5C9)
-    static let accentGradient = LinearGradient(
-        colors: [Color(hex: 0x4D5BFF), Color(hex: 0x2EC5C9)],
-        startPoint: .topLeading, endPoint: .bottomTrailing
-    )
+    /// The app is strictly black and white: black in Light Mode, white in Dark Mode.
+    /// Only user content (categories, habits, Live Activity choices) carries color.
+    /// `UIColor.label` rather than `Color.primary`: on glass, `.primary` is rendered
+    /// as a faded vibrant gray, while `.label` stays solid black or white.
+    static let accent = Color(uiColor: .label)
+    /// Text and icons drawn on top of an `accent` fill: white in Light Mode, black in Dark Mode.
+    static let onAccent = Color(uiColor: .systemBackground)
+    /// Track color for switches. A white track in Dark Mode would hide the white knob,
+    /// so Dark Mode uses gray instead.
+    static let switchTint = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? .systemGray : .label })
 
     static func display(_ size: CGFloat, weight: Font.Weight = .bold) -> Font {
         .system(size: size, weight: weight, design: .rounded)
@@ -75,10 +79,7 @@ struct ProgressRing: View {
                 .stroke(.primary.opacity(0.08), lineWidth: lineWidth)
             Circle()
                 .trim(from: 0, to: max(0.001, progress))
-                .stroke(
-                    AngularGradient(colors: [DO.accent, DO.mint, DO.accent], center: .center),
-                    style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
-                )
+                .stroke(DO.accent, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                 .rotationEffect(.degrees(-90))
                 // A round cap on a near-zero trim draws a stray dot at 12 o'clock.
                 .opacity(progress > 0 ? 1 : 0)

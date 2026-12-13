@@ -54,7 +54,7 @@ struct ShortcutsGuideView: View {
         VStack(alignment: .leading, spacing: 10) {
             Image(systemName: "bolt.fill")
                 .font(.title2)
-                .foregroundStyle(DO.accentGradient)
+                .foregroundStyle(DO.accent)
             Text("Capture without opening DO")
                 .font(DO.display(22, weight: .semibold))
             Text("Every DO action is a system Shortcut. Put one on your Action Button or Back Tap, and your Lock Screen list updates as soon as the task is saved.")
@@ -109,9 +109,9 @@ private struct GuideCard: View {
             HStack(spacing: 12) {
                 Image(systemName: icon)
                     .font(.title3.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(DO.onAccent)
                     .frame(width: 44, height: 44)
-                    .background(DO.accentGradient, in: .rect(cornerRadius: 13))
+                    .background(DO.accent, in: .rect(cornerRadius: 13))
                 VStack(alignment: .leading, spacing: 1) {
                     Text(title).font(.headline)
                     Text(subtitle).font(.caption).foregroundStyle(.secondary)

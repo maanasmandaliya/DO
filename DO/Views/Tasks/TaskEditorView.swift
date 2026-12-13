@@ -56,6 +56,7 @@ struct TaskEditorView: View {
                     Toggle(isOn: hasDueDate.animation()) {
                         Label("Due date", systemImage: "calendar")
                     }
+                    .tint(DO.switchTint)
                     if task.dueDate != nil {
                         DatePicker(
                             "Date",
@@ -65,6 +66,7 @@ struct TaskEditorView: View {
                         Toggle(isOn: $task.hasDueTime.animation()) {
                             Label("Time", systemImage: "clock")
                         }
+                        .tint(DO.switchTint)
                     }
                 }
 
@@ -72,6 +74,7 @@ struct TaskEditorView: View {
                     Toggle(isOn: hasReminder.animation()) {
                         Label("Remind me", systemImage: "bell")
                     }
+                    .tint(DO.switchTint)
                     if task.reminderDate != nil {
                         DatePicker("Alert", selection: reminderBinding, in: Date.now...)
                     }

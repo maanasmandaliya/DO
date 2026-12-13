@@ -174,7 +174,7 @@ struct HabitsView: View {
                 Button { editing = habit } label: {
                     Label("Edit", systemImage: "pencil")
                 }
-                .tint(.indigo)
+                .tint(.gray)
             }
             .contextMenu {
                 Button("Edit", systemImage: "pencil") { editing = habit }
@@ -217,7 +217,7 @@ private struct HabitsHeader: View {
                     .foregroundStyle(.secondary)
                 Text("Habits")
                     .font(.system(size: 44, weight: .black, design: .rounded))
-                    .foregroundStyle(DO.accentGradient)
+                    .foregroundStyle(DO.accent)
                 Text(categoryName.map { "\($0) · \(summary)" } ?? summary)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -421,7 +421,7 @@ private struct HabitSuggestions: View {
         VStack(spacing: 14) {
             Image(systemName: "flame")
                 .font(.system(size: 48, weight: .light))
-                .foregroundStyle(DO.accentGradient)
+                .foregroundStyle(DO.accent)
                 .symbolEffect(.breathe, options: .repeating)
             Text("Build a streak")
                 .font(DO.display(22, weight: .semibold))
